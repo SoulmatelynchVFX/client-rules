@@ -220,6 +220,14 @@ Anjuke 当前包含 anjuke.com、anjukestatic.com、aifcdn.com 等；51Job 包�
 
 导入完整 shadowrocket.conf 后，选择已有节点并使用“配置”路由。在虎扑连接记录中检查实际出现的 hupu.com / hupucdn.com 子域是否命中 DOMAIN-SUFFIX / DIRECT；贴吧实际出现的 tieba.baidu.com、tiebapic.baidu.com 等应命中 Baidu / DIRECT。仅打开成功或速度变化不能证明命中，未出现的记为未验证。回归知乎、豆瓣直连和已有国际服务代理，反馈仅需目标域名、命中规则、策略，无需解密或完整日志。
 
+### 快手与新浪指定域名直连
+
+快手补充 `kuaishou.com`、`ksapisrv.com`、`kwimgs.com`、`yximgs.com`，新浪补充 `sina.com`、`sinaimg.com`，均按后缀及子域使用 DIRECT，位于代理集合和 GEOIP/最终兜底之前。2026-12-01 实际 GET 核对 [KuaiShou](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/KuaiShou/KuaiShou.list)（678 条）与 [Sina](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sina/Sina.list)（108 条），只采用其中上述六个后缀。没有整组引用公司集合，也没有把其中的 `kwai.com`、`kwai.net` 等其他域名扩为直连。
+
+同日当前 30 个引用集合均 GET 200 且通过基本内容检查，其域名、后缀和关键词未匹配新增六个主域名。`gifshow.com` 已由现有 ByteDance 集合直连，新浪的 `.cn` 主机已有后缀兜底，微博继续沿用 Weibo 集合，均不重复添加。上述比较不回放 DNS、IP 或 UA，不证明旧版实际连接一定走代理，原 GEOIP/CN 仍可能直连。上游列表是分流候选依据，不保证所有业务归属和可用性。
+
+导入完整 `shadowrocket.conf`，选择已有节点并使用“配置”路由。在快手、新浪实际连接记录中核对上述六个后缀下出现的主机是否命中本地 DOMAIN-SUFFIX / DIRECT。未出现的主机记为未验证，不为测试登录、支付或主动访问猜测的 API 地址。回归已有国内应用及国际服务，反馈目标域名、命中规则与策略即可。离线回归不替代 iPhone 实机验证。
+
 ## License
 
 MIT

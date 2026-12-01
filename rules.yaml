@@ -75,6 +75,13 @@ rules:
   # 虎扑主域与资源域名直连；贴吧沿用已有 Baidu 集合
   - DOMAIN-SUFFIX,hupu.com,DIRECT
   - DOMAIN-SUFFIX,hupucdn.com,DIRECT
+  # 快手与新浪指定域名直连；不整组引入含国际服务的公司集合
+  - DOMAIN-SUFFIX,kuaishou.com,DIRECT
+  - DOMAIN-SUFFIX,ksapisrv.com,DIRECT
+  - DOMAIN-SUFFIX,kwimgs.com,DIRECT
+  - DOMAIN-SUFFIX,yximgs.com,DIRECT
+  - DOMAIN-SUFFIX,sina.com,DIRECT
+  - DOMAIN-SUFFIX,sinaimg.com,DIRECT
   - RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/MeiTuan/MeiTuan.list,DIRECT
   - RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Weibo/Weibo.list,DIRECT
   - RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/XiaoHongShu/XiaoHongShu.list,DIRECT
