@@ -231,3 +231,14 @@ Anjuke 当前包含 anjuke.com、anjukestatic.com、aifcdn.com 等；51Job 包�
 ## License
 
 MIT
+
+
+## 掘金与 CSDN（2026-12-04）
+
+CSDN 补充 `DOMAIN-SUFFIX,csdn.com,DIRECT` 与 `DOMAIN-SUFFIX,csdn.net,DIRECT`，位于境外代理集合和 GEOIP/最终兜底之前。[CSDN 上游](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/CSDN/CSDN.list) 当日 GET 200、22 条后缀规则；只采用其中两个主域，不整组扩展到 codechina.net、gitcode.com 等其他关联服务。csdnimg.cn 等 .cn 继续沿用已有直连兜底，不重复添加。
+
+[掘金上游](https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/JueJin/JueJin.list) 当日 GET 200、12 条后缀规则，均由已引用的 ByteDance 集合中 xitu.io、juejin.im、byteimg.com 覆盖；juejin.cn 由 .cn 兜底直连。本批不增加重复 JueJin 集合或本地掘金规则。此结论是当日规则内容核对，不是所有掘金业务的实机验证。
+
+现有 30 个引用集合加两个候选，共 32 个 GET/基本内容检查通过。现有集合的 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD 未匹配新增两个 CSDN 主域；未回放全部子域、DNS、IP、UA 或完整客户端引擎，不能据此断言此前连接一定走代理，原 GEOIP/CN 仍可能直连。上游 master 会变化。
+
+验收：保留旧配置，将完整 `shadowrocket.conf` 文件导入 iPhone，选择已有节点并使用“配置”路由，确认原有远程规则下载成功。打开 CSDN 和掘金，在连接记录核对实际出现的 csdn.net/csdn.com 子域命中本地 DOMAIN-SUFFIX / DIRECT；掘金实际出现的 juejin.im、xitu.io、byteimg.com 子域应命中 ByteDance / DIRECT，juejin.cn 应 DIRECT。仅能打开或速度变化不证明命中；没有出现的主机记为未验证，不主动猜测请求或要求登录。回归 Lark、BiliBili 国际站及 Apple Relay 指定主机的原有策略，只需反馈目标域名、命中规则和策略，不需要解密或完整流量日志。静态测试与 iPhone 实测分开；本地未发布文件不能通过未存在的下载链接添加。
